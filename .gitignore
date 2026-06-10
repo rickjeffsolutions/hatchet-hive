@@ -1,0 +1,94 @@
+# hatchet-hive .gitignore
+# started this file like 6 times, finally just writing it properly — Ren, Jan 2025
+
+# --- node / frontend ---
+node_modules/
+.npm
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+dist/
+dist-ssr/
+build/
+.vite/
+coverage/
+
+# --- python backend ---
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+*.egg-info/
+.eggs/
+*.egg
+pip-log.txt
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+.coverage.*
+
+# --- secrets (PLEASE. FOR THE LOVE OF GOD.) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+secrets.yml
+secrets.yaml
+config.local.*
+# TODO: move to env — the stripe key is still hardcoded in venue_billing.py, Fatima said it's fine
+# it is NOT fine
+
+# --- databases & backups ---
+*.db
+*.sqlite
+*.sqlite3
+*.sql.bak
+dump.rdb
+*.dump
+
+# THE XLSX PROBLEM. you know who you are. DO NOT COMMIT SPREADSHEETS.
+*.xlsx
+*.xls
+*.csv
+# ...except the fixture one
+!tests/fixtures/sample_venues.csv
+
+# --- IDE garbage ---
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- logs ---
+logs/
+*.log
+# приложение пишет логи везде, это уже смешно
+venue_debug_*.txt
+axe_event_trace_*.json
+
+# --- docker ---
+.docker/
+docker-compose.override.yml
+
+# --- misc junk that keeps showing up in PRs ---
+*.bak
+*.tmp
+*.orig
+TODO.txt
+notes_*.md
+scratch/
+# TODO: ask Dmitri about the /scratch folder situation, it's in 3 devs' gitconfigs as global ignore but not everyone — CR-2291
